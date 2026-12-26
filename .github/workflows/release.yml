@@ -20,9 +20,9 @@ jobs:
         with:
           node-version: 20
       - name: Fetch dependencies
-        run: npm install --no-package-lock @semantic-release{/{'changelog','git','exec'},'-plus/docker'} @google/semantic-release-replace-plugin
+        run: npm install --no-package-lock semantic-release@24.2.9 semantic-release-plus@19.0.2 @semantic-release/{changelog@6.0.3,git@10.0.1,exec@7.1.0} @semantic-release-plus/docker@3.1.3 @google/semantic-release-replace-plugin@1.2.7
       - name: Fetch semantic-release configuration
-        run: wget https://raw.githubusercontent.com/vladdoster/.github/master/.releaserc.json
+        run: wget https://raw.githubusercontent.com/vladdoster/.github/edd0a7e88607adabaffc12ed9093db2005dc7fd3/.releaserc.json
       - name: Generate release
         run: npx semantic-release --ci --
         env:
